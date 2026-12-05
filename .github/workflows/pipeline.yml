@@ -42,5 +42,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Stop previous containers
+        run: docker compose down
+
       - name: Deploy containers
-        run: docker compose up -d
+        deploy:
+  runs-on: self-hosted
+  needs: build
+
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Stop previous containers
+      run: docker compose down
+
+    - name: Deploy containers
+      run: docker compose up -d
