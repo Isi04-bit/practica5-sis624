@@ -38,12 +38,15 @@ jobs:
     runs-on: self-hosted
     needs: build
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
 
-      - name: Stop previous containers
-        run: docker compose down
+    - name: Remove previous containers
+      run: |
+        docker rm -f practica5-mongodb || true
+        docker rm -f practica5-backend || true
+        docker rm -f practica5-frontend || true
 
-      - name: Deploy containers
-        run: docker compose up -d
+    - name: Deploy containers
+      run: docker compose up -d
