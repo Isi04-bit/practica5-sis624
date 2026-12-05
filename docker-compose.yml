@@ -1,0 +1,44 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: practica5-mongodb
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - practica5-network
+
+  backend:
+    build:
+      context: ./backend/crud-application
+      dockerfile: Dockerfile
+    container_name: practica5-backend
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/cruddb
+    ports:
+      - "8080:8080"
+    networks:
+      - practica5-network
+
+  frontend:
+    build:
+      context: ./frontend/crud-application
+      dockerfile: Dockerfile
+    container_name: practica5-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    networks:
+      - practica5-network
+
+volumes:
+  mongo_data:
+
+networks:
+  practica5-network:
+    driver: bridge
