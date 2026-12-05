@@ -20,8 +20,8 @@ jobs:
       - name: Test frontend
         working-directory: frontend/crud-application
         run: |
-         npm install
-         npm run build
+          npm install
+          npm run build
 
   build:
     runs-on: self-hosted
@@ -46,16 +46,4 @@ jobs:
         run: docker compose down
 
       - name: Deploy containers
-        deploy:
-  runs-on: self-hosted
-  needs: build
-
-  steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-
-    - name: Stop previous containers
-      run: docker compose down
-
-    - name: Deploy containers
-      run: docker compose up -d
+        run: docker compose up -d
